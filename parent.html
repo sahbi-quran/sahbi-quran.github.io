@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>متابعة ولي الأمر · صاحبي القرآن</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sahbi.css">
+<link rel="manifest" href="parent.webmanifest">
+<meta name="theme-color" content="#1F5F4A">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body class="p-parent">
+<header><div class="in"><a class="logo" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 1.5l5.4 5.5h7.6v7.6l5.5 5.4-5.5 5.4v7.6h-7.6L20 38.5l-5.4-5.5H7v-7.6L1.5 20 7 14.6V7h7.6z" fill="#C9A227"/><path d="M20 14.5c-3-2-6.8-2.6-10-1.6v12.4c3.2-1 7-.4 10 1.6zm0 0c3-2 6.8-2.6 10-1.6v12.4c-3.2-1-7-.4-10 1.6z" fill="#123b2e"/></svg><span>صاحبي القرآن<small>متابعة ولي الأمر</small></span></a><div class="who" id="who" hidden><span id="whoName"></span><button class="btn ghost small" id="out" style="color:#fff;border-color:#fff">خروج</button></div></div></header>
+<main class="in">
+
+<section id="vLoading"><p style="color:var(--mute)">جارٍ التحميل…</p></section>
+
+<section id="vLogin" hidden><div class="card narrow stack">
+  <h2 style="color:var(--g)">دخول أولياء الأمور</h2>
+  <p style="color:var(--mute);margin:0">إن لم يكن لديك حساب، فأنشئه بكود الانضمام الذي وصلك من المعلّم.</p>
+  <form id="fLogin" class="stack">
+    <div><label for="em">البريد الإلكتروني</label><input id="em" type="email" autocomplete="username" dir="ltr" required></div>
+    <div><label for="pw">كلمة المرور</label><input id="pw" type="password" autocomplete="current-password" dir="ltr" required></div>
+    <button class="btn" type="submit" id="bLogin">دخول</button>
+  </form>
+  <button class="btn ghost small" id="bForgot" type="button">نسيت كلمة المرور</button>
+  <button class="btn ghost small" id="toSignup" type="button">ليس لديك حساب؟ أنشئ حسابًا بكود الانضمام</button>
+  <div id="loginMsg" aria-live="polite"></div>
+</div></section>
+
+<section id="vSignup" hidden><div class="card narrow stack">
+  <h2 style="color:var(--g)">إنشاء حساب</h2>
+  <p class="empty" style="margin:0">اكتب كود الانضمام الذي وصلك من المعلّم، فيُربط حسابك بالطالب.</p>
+  <form id="fSignup" class="stack">
+    <div><label for="suName">اسم ولي الأمر</label><input id="suName" maxlength="60" autocomplete="name" required></div>
+    <div><label for="suEm">البريد الإلكتروني</label><input id="suEm" type="email" autocomplete="username" dir="ltr" required></div>
+    <div><label for="suPw">كلمة المرور <span style="font-weight:400;color:var(--mute)">(8 حروف على الأقل)</span></label><input id="suPw" type="password" minlength="8" autocomplete="new-password" dir="ltr" required></div>
+    <div><label for="suCode">كود الانضمام</label><input id="suCode" dir="ltr" maxlength="12" autocapitalize="characters" autocomplete="off" placeholder="7F3A-91C2" required></div>
+    <button class="btn" type="submit" id="bSignup">أنشئ الحساب</button>
+  </form>
+  <button class="btn ghost small" id="toLogin" type="button">لديّ حساب: دخول</button>
+  <div id="suMsg" aria-live="polite"></div>
+</div></section>
+
+<section id="vSetPw" hidden><div class="card narrow stack">
+  <h2 style="color:var(--g)">أنشئ كلمة مرور</h2>
+  <form id="fPw" class="stack">
+    <div><label for="np">كلمة المرور الجديدة <span style="font-weight:400;color:var(--mute)">(8 حروف على الأقل)</span></label><input id="np" type="password" minlength="8" autocomplete="new-password" dir="ltr" required></div>
+    <button class="btn" type="submit">احفظ</button>
+  </form>
+  <div id="pwMsg" aria-live="polite"></div>
+</div></section>
+
+<section id="vNone" hidden><div class="card narrow stack">
+  <h2 style="color:var(--g)">اربط حسابك بابنك</h2>
+  <p>اكتب كود ولي الأمر الذي وصلك من المعلّم لربط حسابك بابنك. ولكل ابن كود خاص، فإن كان لك أكثر من ابن فاكتب أكواد الجميع واحدًا بعد الآخر.</p>
+  <form id="fCode" class="stack"><div><label for="jCode">كود الانضمام</label><input id="jCode" dir="ltr" maxlength="12" autocapitalize="characters" autocomplete="off" placeholder="7F3A-91C2" required></div><button class="btn" type="submit" id="bCode">اربط حسابي</button></form>
+  <div id="codeMsg" aria-live="polite"></div>
+  <a class="btn" id="wa1" href="#">تواصل معنا عبر واتساب</a>
+</div></section>
+
+<section id="vMain" hidden>
+  <div class="tabs" id="tabs" role="tablist" aria-label="الأبناء"></div>
+  <div id="kid" class="kid"></div>
+  <div class="help"><span class="empty">لديك سؤال عن مستوى ابنك أو مواعيد الحلقة؟</span><a class="btn ghost" id="wa2" href="#" style="color:var(--g)">تواصل معنا عبر واتساب</a><button class="btn ghost" type="button" id="addKid" style="color:var(--g)">أضف ابنًا آخر بكوده</button></div>
+</section>
+
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="live.js"></script>
+<script src="md.js"></script>
+<script src="lessons.js"></script>
+<script src="join.js"></script>
+<script>
+{
+const C=window.SAHBI_CONFIG||{};
+const $=id=>document.getElementById(id);
+const views=['vLoading','vLogin','vSignup','vSetPw','vNone','vMain'];
+const show=v=>views.forEach(x=>$(x).hidden=x!==v);
+const note=(el,cls,t)=>{el.innerHTML='';if(!t)return;const d=document.createElement('div');d.className='msg '+cls;d.textContent=t;el.appendChild(d)};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const wa='https://wa.me/'+(C.whatsapp||'201110883699');$('wa1').href=wa;$('wa2').href=wa;
+if(!window.supabase||!C.supabaseUrl){show('vLogin');note($('loginMsg'),'err','البوابة غير متصلة بقاعدة البيانات.');throw new Error('no config')}
+const hashType=new URLSearchParams(location.hash.slice(1)).get('type');
+const sb=window.supabase.createClient(C.supabaseUrl,C.supabaseAnonKey,{auth:{persistSession:true,detectSessionInUrl:true}});
+const fmt=d=>{const [y,m,dd]=d.split('-');return +dd+'/'+(+m)+'/'+y};
+const dayName=d=>new Date(d+'T12:00:00').toLocaleDateString('ar-EG',{weekday:'long'});
+let kids=[],halaqat={};
+
+async function boot(){
+ const {data:{session}}=await sb.auth.getSession();
+ if(!session){show('vLogin');return}
+ if(hashType==='invite'||hashType==='recovery'){show('vSetPw');return}
+ const uid=session.user.id;
+ const {data:prof}=await sb.from('profiles').select('role,full_name').eq('id',uid).maybeSingle();
+ $('who').hidden=false;$('whoName').textContent=(prof&&prof.full_name)||session.user.email;
+ // بوابة الأهل بتعرض الأولاد المربوطين بالحساب ده بس، حتى لو الحساب أدمن
+ const {data,error}=await sb.from('students').select('id,full_name,halaqa_id,status,track').or('parent_id.eq.'+uid+',student_user_id.eq.'+uid).order('id');
+ kids=(data||[]).filter(k=>!['منسحب'].includes(k.status));
+ if(!error&&!kids.length){const pr=await SahbiJoin.pending(sb,session);if(pr&&pr.ok)return boot();show('vNone');if(pr)note($('codeMsg'),'err',pr.error);return}
+ if(error||!kids.length){show('vNone');return}
+ const ids=[...new Set(kids.map(k=>k.halaqa_id).filter(Boolean))];
+ if(ids.length){const h=await sb.from('halaqat').select('id,name,days,time_text,track').in('id',ids);for(const x of h.data||[])halaqat[x.id]=x}
+ $('tabs').hidden=kids.length<2;
+ $('tabs').innerHTML=kids.map((k,i)=>'<button role="tab" aria-selected="'+(i===0)+'" data-i="'+i+'">'+esc(k.full_name)+'</button>').join('');
+ for(const b of $('tabs').querySelectorAll('button'))b.onclick=()=>{for(const x of $('tabs').querySelectorAll('button'))x.setAttribute('aria-selected',x===b);openKid(kids[+b.dataset.i])};
+ show('vMain');openKid(kids[0]);
+}
+
+async function openKid(k){
+ sb.rpc('touch_visit',{sid:k.id,pg:'parent'}).then(()=>{},()=>{});
+ const h=halaqat[k.halaqa_id];
+ $('kid').innerHTML='<h2>'+esc(k.full_name)+'</h2><div class="sub">'+(h?esc(h.name+(h.days?' · كل '+h.days:'')+(h.time_text?' · '+h.time_text:'')):'')+((k.track||h&&h.track)?esc(' · مسار '+(k.track||h.track)):'')+'</div><p class="empty">جارٍ التحميل…</p>';
+ const [p,r]=await Promise.all([
+  sb.rpc('child_progress',{sid:k.id}),
+  sb.from('reports').select('week_start,body').eq('student_id',k.id).eq('approved',true).order('week_start',{ascending:false}).limit(8)]);
+ const ses=p.data||[],reps=r.data||[];
+ const td=new Date(),wsD=new Date(td.getFullYear(),td.getMonth(),td.getDate()-((td.getDay()+1)%7));const isoD=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
+ const wdays=[...Array(7)].map((_,i)=>isoD(new Date(wsD.getFullYear(),wsD.getMonth(),wsD.getDate()+i)));
+ const wq=await sb.from('wird_days').select('day,done,stars').eq('student_id',k.id).gte('day',wdays[0]).lte('day',wdays[6]);const WR={};for(const x of wq.data||[])WR[x.day]=x;
+ const last28=ses.filter(s=>(Date.now()-new Date(s.session_date+'T12:00:00'))/864e5<=28);
+ const att=last28.filter(s=>s.attendance==='حاضر').length;
+ const rated=last28.filter(s=>s.rating);const avg=rated.length?(rated.reduce((a,s)=>a+s.rating,0)/rated.length):null;
+ const lastMem=ses.find(s=>s.memorized_from||s.memorized_to);
+ let html='<h2>'+esc(k.full_name)+'</h2><div class="sub">'+(h?esc(h.name+(h.days?' · كل '+h.days:'')+(h.time_text?' · '+h.time_text:'')):'')+((k.track||h&&h.track)?esc(' · مسار '+(k.track||h.track)):'')+'</div>';
+ html+='<div class="kpis"><div class="kpi"><b>'+(last28.length?att+' من '+last28.length:'—')+'</b><span>الحضور في آخر 4 أسابيع</span></div>'+
+  '<div class="kpi"><b>'+(lastMem?esc([lastMem.memorized_from,lastMem.memorized_to].filter(Boolean).join(' ← ')):'—')+'</b><span>آخر حفظ جديد</span></div>'+
+  '<div class="kpi"><b>'+(avg?avg.toFixed(1)+' من 5':'—')+'</b><span>متوسط التقييم في آخر 4 أسابيع</span></div></div>';
+ const task=ses.find(s=>s.next_task);
+ html+='<div class="kpi wird-k"><span style="color:#cfe3da">الورد للحصة القادمة</span><div style="font-family:Amiri,serif;font-weight:700;font-size:24px;margin-top:4px;line-height:1.35">'+(task?esc(task.next_task):'لم يحدد المعلّم الورد بعد.')+'</div></div>';
+ html+='<div id="liveBox" hidden></div><div id="lessonsBox" hidden></div>';
+ {const n=wdays.filter(d=>WR[d]&&WR[d].done).length,st=wdays.reduce((a,d)=>a+(WR[d]&&WR[d].done?+WR[d].stars||0:0),0),tdy=isoD(td);
+  html+='<p class="home-wird" style="font-size:15px;margin-top:14px">ورد البيت هذا الأسبوع: <span class="wstrip" aria-label="'+n+' من 7 أيام">'+wdays.map(d=>'<i class="'+(WR[d]&&WR[d].done?'on':d>tdy?'fut':'')+'"></i>').join('')+'</span><b>'+n+' من 7 أيام</b>'+(st?' · <span class="stars">★ '+st+'</span>':'')+'</p>'}
+ html+='<p style="margin-top:10px"><a href="student.html" style="color:var(--g);font-weight:600">افتح صفحة '+esc(String(k.full_name).split(' ')[0])+' (ورد البيت والنجوم والأوسمة)</a></p>';
+ html+='<h3>تقارير المعلّم الأسبوعية</h3>'+(reps.length?reps.map(x=>'<div class="rep"><small>أسبوع '+esc(fmt(x.week_start))+'</small>'+esc(x.body)+'</div>').join(''):'<p class="empty">لا توجد تقارير بعد. يصل التقرير كل أسبوع بعد مراجعة الإدارة.</p>');
+ html+='<h3>الحصص</h3>'+(ses.length?'<table class="ses"><thead><tr><th>اليوم</th><th>الحضور</th><th>الحفظ</th><th>المراجعة</th><th>التقييم</th></tr></thead><tbody>'+
+  ses.slice(0,12).map(s=>{const pr=s.attendance==='حاضر';return '<tr><td>'+esc(dayName(s.session_date)+' '+fmt(s.session_date))+'</td><td data-l="الحضور" class="'+(pr?'':'abs')+'">'+esc(s.attendance||'')+'</td>'+
+   '<td data-l="الحفظ">'+esc(pr?[s.memorized_from,s.memorized_to].filter(Boolean).join(' ← ')||'—':'—')+'</td>'+
+   '<td data-l="المراجعة">'+esc(pr?[s.review_from,s.review_to].filter(Boolean).join(' ← ')||'—':'—')+'</td>'+
+   '<td data-l="التقييم">'+(pr&&s.rating?'<span class="stars" aria-label="'+s.rating+' من 5">'+'★'.repeat(s.rating)+'</span>':'—')+'</td></tr>'}).join('')+'</tbody></table>':'<p class="empty">لا توجد حصص مسجَّلة بعد.</p>');
+ $('kid').innerHTML=html;
+ if(window.__live)window.__live.stop();window.__live=SahbiLive(sb,k.id,$('liveBox'));SahbiLessons(sb,k.id,$('lessonsBox'));
+}
+
+$('fLogin').onsubmit=async e=>{e.preventDefault();$('bLogin').disabled=true;note($('loginMsg'),'','');
+ const {error}=await sb.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value});
+ $('bLogin').disabled=false;
+ if(error){note($('loginMsg'),'err',/invalid/i.test(error.message)?'البريد الإلكتروني أو كلمة المرور غير صحيحة.':error.message);return}
+ boot()};
+$('bForgot').onclick=async()=>{const em=$('em').value.trim();if(!em){note($('loginMsg'),'err','اكتب البريد الإلكتروني أولًا.');return}
+ const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});
+ note($('loginMsg'),error?'err':'ok',error?error.message:'إن كان لهذا البريد حساب، فستصلك خلال دقائق رسالة فيها رابط لتغيير كلمة المرور. إن لم تجدها في البريد الوارد، فابحث عنها في مجلد الرسائل غير المرغوب فيها (Spam).')};
+$('fPw').onsubmit=async e=>{e.preventDefault();
+ const {error}=await sb.auth.updateUser({password:$('np').value});
+ if(error){note($('pwMsg'),'err',error.message);return}
+ history.replaceState(null,'',location.pathname);location.reload()};
+$('out').onclick=async()=>{await sb.auth.signOut();location.reload()};
+sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY')show('vSetPw')});
+SahbiJoin.wire({sb,$,note,show,boot});
+$('addKid').onclick=()=>{$('jCode').value='';note($('codeMsg'),'','');show('vNone')};
+boot().catch(e=>{show('vLogin');note($('loginMsg'),'err','حدث خطأ: '+e.message)});
+}
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+</body>
+</html>

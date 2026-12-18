@@ -1,0 +1,279 @@
+/* صاحبي القرآن · نظام التصميم المشترك للبوابات */
+:root{color-scheme:light dark;
+ --brand:#1F5F4A;--deep:#123b2e;--night:#0c2a20;--gold:#C9A227;--gold-ink:#2a2000;
+ --g:light-dark(#1F5F4A,#3d9c79);--g2:#174a3a;
+ --bg:light-dark(#FFFDF8,#0d1814);--card:light-dark(#ffffff,#14231d);--ink:light-dark(#2B2B2B,#e9eee9);
+ --mute:light-dark(#5d635f,#a3b0a9);--line:light-dark(#e3e9e4,#23372e);--soft:light-dark(#E8F2EE,#183229);
+ --gold-soft:light-dark(#f8efcf,#2d2812);--red:light-dark(#9b2c1c,#f08a75);--red-soft:light-dark(#fbe9e7,#3a1b16);
+ --shadow:0 1px 2px rgba(18,59,46,.06),0 8px 24px -12px rgba(18,59,46,.18);
+ --r:16px;
+ --star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23C9A227' stroke-opacity='.2'%3E%3Crect x='20' y='20' width='24' height='24'/%3E%3Crect x='20' y='20' width='24' height='24' transform='rotate(45 32 32)'/%3E%3Cpath d='M0 0l20 20M64 0L44 20M0 64l20-20M64 64L44 44M32 0v15M32 49v15M0 32h15M49 32h15'/%3E%3C/g%3E%3C/svg%3E")}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:Amiri,"Times New Roman",serif;margin:0;line-height:1.2;font-weight:700}
+a{color:var(--g)}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+
+/* الشريط العلوي: أخضر غامق بنقش نجمة ثمانية */
+header{background:var(--deep) var(--star);color:#fff;border-bottom:1px solid rgba(201,162,39,.35)}
+header .in{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:64px}
+.in{max-width:1000px;margin:0 auto;padding-inline:max(4vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font-family:Amiri,serif;font-size:22px;font-weight:700;color:#fff;text-decoration:none;line-height:1.1}
+.logo svg{width:36px;height:36px;flex:none}
+.logo small{display:block;font:500 13px "IBM Plex Sans Arabic",sans-serif;color:#cfe3da;margin-top:2px}
+.who{font-size:14px;color:#d6e8df;display:flex;gap:10px;align-items:center}
+.who span{max-width:22ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:520px){.who span{display:none}}
+main{padding-block:28px 72px}
+
+/* مكونات */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow)}
+.narrow{max-width:440px;margin:clamp(16px,6vh,64px) auto;padding:28px;position:relative;overflow:hidden}
+.narrow::before{content:"";position:absolute;inset:0 0 auto;height:6px;background:linear-gradient(90deg,var(--gold),#e3c463,var(--gold))}
+.narrow h2{font-size:30px;color:var(--g)}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);transition:border-color .15s,box-shadow .15s}
+input:hover,select:hover,textarea:hover{border-color:color-mix(in srgb,var(--g) 40%,var(--line))}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--g);box-shadow:0 0 0 4px color-mix(in srgb,var(--g) 18%,transparent)}
+textarea{min-height:46px;resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 20px;border-radius:12px;border:0;font:inherit;font-weight:600;cursor:pointer;background:var(--brand);color:#fff;text-decoration:none;box-shadow:0 1px 0 rgba(255,255,255,.15) inset,0 6px 16px -8px rgba(18,59,46,.6);transition:transform .12s,background .15s}
+.btn:hover{background:#184f3d}
+.btn:active{transform:translateY(1px)}
+.btn.gold{background:var(--gold);color:var(--gold-ink)}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn.ghost:hover{background:color-mix(in srgb,currentColor 8%,transparent)}
+.btn.small{min-height:38px;padding:4px 14px;font-size:14px}
+.btn:disabled{opacity:.6;cursor:wait}
+.stack>*+*{margin-top:14px}
+.msg{border-radius:12px;padding:11px 14px;font-weight:500}
+.msg.ok{background:var(--soft);color:var(--g)}.msg.err{background:var(--red-soft);color:var(--red)}
+.empty{color:var(--mute)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{min-height:44px;padding:6px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font:inherit;font-weight:600;cursor:pointer;color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+#vLoading p{display:flex;align-items:center;gap:10px}
+#vLoading p::before{content:"";width:18px;height:18px;border-radius:50%;border:3px solid var(--soft);border-top-color:var(--g);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+
+/* ولي الأمر */
+.kid>h2{color:var(--g);font-size:clamp(30px,5vw,40px)}
+.kid .sub{color:var(--mute);margin-top:2px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 12px}
+@media(max-width:600px){.kpis{grid-template-columns:minmax(0,1fr)}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow)}
+.kpi b{display:block;font-size:24px;color:var(--g);line-height:1.25}
+.kpi span{font-size:14px;color:var(--mute)}
+.kid h3{font-size:24px;margin:30px 0 12px;color:var(--ink)}
+.ses{width:100%;border-collapse:collapse;font-size:15px;background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.ses th,.ses td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.ses th{font-size:13px;color:var(--mute);font-weight:600;background:var(--soft)}
+.ses tr:last-child td{border-bottom:0}
+.abs{color:var(--red)}
+.stars{color:var(--gold);letter-spacing:1px;direction:ltr;unicode-bidi:isolate}
+@media(max-width:600px){.ses thead{display:none}.ses tr{display:grid;padding:10px 14px;border-bottom:1px solid var(--line)}.ses td{border:0;padding:2px 0}.ses td[data-l]::before{content:attr(data-l)': ';color:var(--mute);font-size:13px}}
+.rep{background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--gold);border-radius:12px;padding:16px;margin-bottom:12px;white-space:pre-line;box-shadow:var(--shadow)}
+.rep small{display:block;color:var(--mute);margin-bottom:6px;white-space:normal;font-weight:600}
+.help{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--soft);border-radius:var(--r);padding:16px 18px}
+
+/* لوحة الورد (ولي الأمر والطالب) */
+.kpi.wird-k,.wird{position:relative;overflow:hidden;background:var(--deep) var(--star);color:#fff;border:0;border-radius:20px;padding:22px 24px;box-shadow:0 18px 40px -22px rgba(12,42,32,.9)}
+
+/* الطالب */
+.hello h1{color:var(--g);font-size:clamp(34px,7vw,52px);line-height:1.05}
+.hello p{color:var(--mute);margin:6px 0 0}
+.wird{margin-top:20px}
+.wird small{color:#cfe3da;font-size:15px}
+.wird b{display:block;font-family:Amiri,serif;font-size:clamp(24px,4.6vw,32px);margin-top:6px;line-height:1.35}
+.wird .when{margin-top:12px;display:inline-flex;background:rgba(201,162,39,.16);color:#f1d77d;border:1px solid rgba(201,162,39,.45);padding:4px 12px;border-radius:999px;font-weight:600;font-size:14px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.num{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 10px;text-align:center;box-shadow:var(--shadow)}
+.num b{display:block;font-size:clamp(28px,6vw,38px);color:var(--g);line-height:1.1}
+.num.star{background:var(--gold-soft);border-color:color-mix(in srgb,var(--gold) 45%,transparent)}
+.num.star b{color:#a78414}
+.num span{font-size:14px;color:var(--mute)}
+h2.sec{font-size:28px;color:var(--g);margin:32px 0 12px}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.badge{border-radius:var(--r);padding:16px 10px;text-align:center;border:1.5px dashed var(--line);color:var(--mute);background:var(--card)}
+.badge svg{width:52px;height:52px;display:block;margin:0 auto 8px}
+.badge b{display:block;font-size:15px;color:inherit}
+.badge small{font-size:13px}
+.badge.on{border:1.5px solid var(--gold);background:var(--gold-soft);color:var(--ink);box-shadow:0 10px 24px -16px rgba(201,162,39,.9)}
+.path{list-style:none;margin:0;padding:0;border-inline-start:2px solid color-mix(in srgb,var(--gold) 50%,var(--line))}
+.path li{position:relative;padding:6px 22px 14px;font-weight:600}
+.path li::before{content:"";position:absolute;inset-inline-start:-9px;top:12px;width:12px;height:12px;transform:rotate(45deg);background:var(--gold);border:3px solid var(--bg);box-sizing:content-box}
+.path small{display:block;color:var(--mute);font-size:13px;font-weight:400}
+@media (prefers-reduced-motion:no-preference){.badge.on{animation:pop .4s ease-out}@keyframes pop{from{transform:scale(.92)}to{transform:none}}}
+
+/* ورد البيت اليومي: رحلة فوانيس الأسبوع */
+.wj{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 16px;box-shadow:var(--shadow)}
+.wj-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px}
+.wj-top b{font-family:Amiri,serif;font-size:22px;color:var(--g)}
+.wj-top span{color:var(--mute);font-size:14px}.wj-top span strong{color:#a78414;font-size:17px}
+.wj-path{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;align-items:end;margin-top:14px;position:relative}
+.wj-path::before{content:"";position:absolute;inset-inline:5%;bottom:30px;border-top:2px dashed color-mix(in srgb,var(--gold) 45%,var(--line))}
+.wj-st{display:flex;flex-direction:column;align-items:center;gap:2px;position:relative;background:none;border:0;padding:0;cursor:pointer;color:var(--mute);font:inherit}
+.wj-st svg{width:100%;max-width:40px;height:auto}
+.wj-st small{font-size:11.5px;white-space:nowrap}
+.wj-st.on small{color:var(--ink);font-weight:600}
+.wj-st.sel small{color:var(--g);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.wj-st:disabled{cursor:default;opacity:.55}
+.wj-st.gift svg{max-width:44px}
+.wj-st.gift.open .lid{transform:translate(0,-8px) rotate(-14deg);transform-origin:20px 18px;transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
+.wj-note{margin:12px 0 0;text-align:center;color:var(--mute);font-size:14px}
+.wj-note.win{color:#a78414;font-family:Amiri,serif;font-size:22px;font-weight:700}
+.wd{margin-top:14px;border-top:1px solid var(--line);padding-top:14px;display:grid;gap:12px}
+.wd h3{margin:0;font-size:18px;color:var(--g)}
+.wd-done{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:16px;border:2px dashed var(--line);background:var(--soft);font:700 18px "IBM Plex Sans Arabic",sans-serif;color:var(--g);cursor:pointer}
+.wd-done[aria-pressed="true"]{background:var(--g);border:2px solid var(--g);color:#fff}
+.wd-done svg{width:24px;height:24px}
+.wd-stars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.wd-stars button{min-height:52px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font:600 14px "IBM Plex Sans Arabic",sans-serif;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}
+.wd-stars button i{font-style:normal;color:var(--gold);letter-spacing:1px;direction:ltr}
+.wd-stars button[aria-pressed="true"]{background:var(--gold-soft);border-color:var(--gold)}
+.wd .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+@media (prefers-reduced-motion:no-preference){.wj-st.on svg{animation:pop .4s ease-out}}
+
+/* زرار دخول الحصة */
+.live{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-top:14px;background:var(--card);border:1px solid var(--line);border-inline-start:5px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow)}
+.live.open{border-inline-start-color:var(--gold);background:var(--gold-soft)}
+.live small{color:var(--mute);font-size:13px}.live b{display:block;font-size:20px;color:var(--g);font-family:Amiri,serif}
+.live p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.live .lbtns{display:flex;flex-wrap:wrap;gap:8px}
+.live .btn{min-width:160px;min-height:52px;font-size:17px}
+.live .btn:disabled{opacity:.5;cursor:not-allowed}
+.live .lmsg{flex-basis:100%;color:var(--red);font-size:14px}
+.live .lmsg:empty{display:none}
+@media (prefers-reduced-motion:no-preference){.live.open .btn:not(:disabled){animation:pulse 2s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(201,162,39,.25)}}}
+
+.livecfg{margin-top:14px}
+.livecfg summary{cursor:pointer;font-weight:700;color:var(--g);font-size:17px}
+.livecfg summary small{font-weight:400;color:var(--mute);font-size:14px}
+.st h3 small.joined{background:var(--gold-soft);color:#7a5f0c}
+
+/* شريط ورد البيت عند المعلّم وولي الأمر */
+.wstrip{display:inline-flex;gap:3px;align-items:center;direction:rtl;vertical-align:middle}
+.wstrip i{width:12px;height:12px;border-radius:4px;background:var(--line);display:inline-block}
+.wstrip i.on{background:var(--gold)}
+.wstrip i.fut{background:transparent;border:1.5px dashed var(--line);box-sizing:border-box}
+.home-wird{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 0}
+.home-wird b{color:var(--ink);font-weight:600}
+
+/* المعلم */
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow)}
+.bar>div{flex:1 1 200px}
+.sum{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.sum span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:14px;color:var(--mute)}
+.sum b{color:var(--g);font-size:16px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:var(--shadow);border-inline-start:5px solid var(--line);transition:border-color .2s}
+.st:has(.att:not(.sm) input[value="حاضر"]:checked){border-inline-start-color:var(--g)}
+.st.absent{border-inline-start-color:var(--red);background:color-mix(in srgb,var(--card) 92%,var(--red-soft))}
+.st h3{margin:0 0 12px;font-size:22px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.st h3 small{font:600 12px "IBM Plex Sans Arabic",sans-serif;color:var(--g);background:var(--soft);padding:2px 10px;border-radius:999px}
+.st h3 small:empty{display:none}
+.att{display:flex;gap:6px;flex-wrap:wrap}
+.att label{display:flex;align-items:center;gap:6px;margin:0;padding:6px 14px;border-radius:999px;background:var(--soft);border:1.5px solid transparent;font-weight:500;cursor:pointer;min-height:40px}
+.att label:has(input:checked){background:var(--brand);color:#fff}
+.att label:has(input[value^="غائب"]:checked){background:var(--red);color:#fff}
+.att label:has(input[value="يحتاج إعادة"]:checked){background:var(--gold);color:var(--gold-ink)}
+.att input{width:16px;height:16px;accent-color:#fff;margin:0}
+.att.sm label{min-height:36px;padding:4px 12px;font-size:14px}
+.box{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px;background:color-mix(in srgb,var(--soft) 35%,var(--card))}
+.box h4{margin:0 0 6px;font-size:15px;color:var(--g)}
+.box .last{font-size:14px;color:var(--mute);margin:0 0 10px}
+.box .last b{color:var(--ink);font-weight:600}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:10px}
+@media(max-width:480px){.two{grid-template-columns:minmax(0,1fr)}}
+.pages{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.pages button{min-width:48px;height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font:inherit;font-size:14px;font-weight:600;cursor:pointer;color:var(--ink)}
+.pages button:hover{border-color:var(--g)}
+.pages button.done{background:var(--soft);border-color:transparent;color:color-mix(in srgb,var(--g) 55%,var(--mute));font-weight:400}
+.pages button.redo{background:var(--gold-soft);border-color:var(--gold)}
+.pages button.sel{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 0 0 3px color-mix(in srgb,var(--g) 25%,transparent)}
+.legend{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-inline-end:4px;border:1.5px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stars{display:flex;gap:2px;direction:ltr;justify-content:flex-end}
+.st .stars button{width:38px;height:38px;border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:var(--line);padding:0;transition:transform .1s}
+.st .stars button:hover{transform:scale(1.12)}
+.st .stars button.on{color:var(--gold)}
+.full{grid-column:1/-1}
+.save{position:sticky;bottom:12px;z-index:5;margin-top:8px;background:var(--card);padding:12px 14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 40px -18px rgba(12,42,32,.55)}
+.save .btn{min-width:160px}
+.hist{width:100%;border-collapse:collapse;font-size:14px}
+.hist td,.hist th{padding:9px 8px;border-bottom:1px solid var(--line);text-align:start}
+.hist th{color:var(--mute);font-weight:600}
+.p-teacher h2{color:var(--g)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ترتيب الحضور في بوابة المعلم */
+.order{margin-bottom:16px}
+.order h3{margin:0 0 8px;color:var(--g);font-size:20px;display:flex;gap:8px;align-items:center}
+.order h3 small{font:600 13px "IBM Plex Sans Arabic",sans-serif;color:var(--mute)}
+.order ol{margin:0;padding-inline-start:26px;columns:2 260px;column-gap:24px}
+.order li{padding:3px 0;break-inside:avoid}
+.order li span{color:var(--mute);font-size:13px}
+.st h3 .ord{font-style:normal;display:inline-grid;place-items:center;min-width:30px;height:30px;margin-inline-end:8px;border-radius:50%;background:var(--g);color:#fff;font:700 15px "IBM Plex Sans Arabic",sans-serif;vertical-align:middle}
+.st h3 .ord:empty{display:none}
+/* المنهج والدروس */
+.currlist h4{margin:14px 0 6px;color:var(--g)}
+.crow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px;cursor:pointer;font:inherit;color:inherit}
+.crow:hover{border-color:var(--g)}
+.crow span{color:var(--mute);font-size:13px}
+.crow i{font-style:normal;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;margin-inline-start:auto}
+.crow i.ok{background:var(--soft);color:var(--g)}
+.crow i.dr{background:var(--gold-soft);color:#7a5f0c}
+.docbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.docbar .tabs{display:inline-flex;gap:4px}
+.docbar .tabs .on{background:var(--g);color:#fff;border-color:var(--g)}
+.todayl{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-bottom:14px;border-inline-start:5px solid var(--gold)}
+.todayl span{color:var(--mute);font-size:14px}
+.md{line-height:1.9}
+.md h2,.md h3,.md h4,.md h5{color:var(--g);margin:18px 0 8px}
+.md blockquote{margin:10px 0;padding:10px 16px;background:var(--soft);border-inline-start:4px solid var(--g);border-radius:8px}
+.md .mdt{overflow-x:auto;margin:10px 0}
+.md table{border-collapse:collapse;width:100%;font-size:15px}
+.md th,.md td{border:1px solid var(--line);padding:6px 10px;text-align:start;vertical-align:top}
+.md th{background:var(--soft)}
+.md hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+.md code{background:var(--soft);padding:0 4px;border-radius:4px}
+.mdq{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}
+.mdq p{margin:0 0 4px;font-weight:600}
+.mdq details summary{cursor:pointer;color:var(--g);font-size:14px}
+.mdq details p{font-weight:400;margin-top:6px}
+.lessons .les{margin-bottom:10px}
+.lessons .les summary{cursor:pointer;font-weight:700;color:var(--g);font-size:18px}
+.lessons .les summary span{font-weight:400;color:var(--mute);font-size:13px;margin-inline-start:8px}
+/* قائمة أسماء الحضور */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{font:600 16px "IBM Plex Sans Arabic",sans-serif;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink,#2B2B2B);cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.chip:hover{border-color:var(--g)}
+.chip.on{background:var(--g);border-color:var(--g);color:#fff}
+.chip.on i{font-style:normal;background:#fff;color:var(--g);border-radius:50%;min-width:24px;height:24px;display:inline-grid;place-items:center;font-size:13px}
+.chip.ab{background:var(--red-soft);border-color:var(--red);color:var(--red)}
+.chip.ex{background:var(--gold-soft);border-color:var(--gold);color:#7a5f0c}
+.chip small{font-weight:400;font-size:12px}
+.chipbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.addst{display:inline-flex;gap:6px;margin-inline-start:auto}
+.addst input{min-width:180px}
+/* تقييم صفحات المراجعة */
+.prate .pr{display:flex;align-items:center;gap:10px;padding:2px 0}
+.prate .pr>span:first-child{min-width:70px;font-weight:600}
+.pstars{display:inline-flex;flex-direction:row-reverse;justify-content:flex-end}
+.pstars button{width:34px;height:34px;border:0;background:none;font-size:24px;line-height:1;cursor:pointer;color:var(--line);padding:0}
+.pstars button.on{color:var(--gold)}
+/* حسابات الطلاب وأولياء الأمور */
+.acc-wrap{overflow-x:auto;margin-top:10px}
+table.acc{width:100%;border-collapse:collapse;font-size:15px}
+table.acc th,table.acc td{padding:8px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+table.acc th{color:var(--mute);font-weight:600}
+table.acc code{font-size:15px;font-weight:700;letter-spacing:1px;background:var(--soft);padding:2px 6px;border-radius:6px}
+table.acc .okc{color:var(--g);font-weight:700}
+/* نوع الخطأ في صفحة المراجعة */
+.prate .pr{flex-wrap:wrap}
+.mk{display:inline-flex;flex-wrap:wrap;gap:4px}
+.mk button{font:500 13px "IBM Plex Sans Arabic",sans-serif;padding:4px 10px;min-height:32px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mute);cursor:pointer}
+.mk button[aria-pressed="true"]{background:var(--red-soft);border-color:var(--red);color:var(--red)}
+table.acc .no{color:var(--line)}

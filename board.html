@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>السبورة · صاحبي القرآن</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sahbi.css">
+<style>
+body{background:var(--soft)}
+.bd-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0}
+.bd-bar .grp{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px}
+.bd-bar button{border:0;background:transparent;font:inherit;padding:8px 12px;border-radius:10px;cursor:pointer;color:var(--ink);min-height:40px}
+.bd-bar button[aria-pressed="true"]{background:var(--g);color:#fff}
+.bd-bar button:disabled{opacity:.4;cursor:not-allowed}
+.bd-bar input,.bd-bar select{width:auto;min-height:40px;padding:4px 8px}
+.bd-bar .sw{width:26px;height:26px;border-radius:50%;padding:0;min-height:26px;border:3px solid transparent}
+.bd-bar .sw[aria-pressed="true"]{border-color:var(--ink);background-clip:padding-box}
+.bd-st{font-size:14px;color:var(--mute);margin-inline-start:auto}
+.bd-st b{color:var(--g)}
+.wrap{position:relative;width:100%;overflow:hidden;border-radius:18px;box-shadow:var(--shadow);background:#fffdf8}
+.stage{position:absolute;top:0;right:0;width:800px;height:1060px;transform-origin:top right}
+.mushaf{position:absolute;inset:0;padding:46px 54px;font-family:'Amiri Quran',Amiri,serif;font-size:31px;line-height:2.15;text-align:justify;color:#1d1d1d;border:10px double #d9c98f;border-radius:6px}
+.mushaf .sh{display:block;text-align:center;font-family:Amiri,serif;font-size:24px;color:var(--g);background:var(--soft);border:1px solid #cfe3da;border-radius:10px;margin:8px 0 2px;line-height:1.8}
+.mushaf .bs{display:block;text-align:center}
+.mushaf .ay{border-radius:8px;cursor:default;transition:background .2s}
+.mushaf .ay.hl{background:rgba(201,162,39,.35)}
+.mushaf .ay.err{background:rgba(192,57,43,.22)}
+.mushaf .n{font-family:Amiri,serif;color:var(--g);font-size:22px}
+.mushaf .pg{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-family:Amiri,serif;font-size:18px;color:var(--mute)}
+.board-bg{position:absolute;inset:0;background:#fff;background-image:linear-gradient(#eef4f1 1px,transparent 1px);background-size:100% 48px}
+canvas{position:absolute;inset:0;width:800px;height:1060px;touch-action:none}
+.is-t.tool-pick canvas{pointer-events:none}
+.is-t.tool-pick .ay{cursor:pointer}
+.is-t.tool-pick .ay:hover{outline:2px dashed var(--gold)}
+.wait{text-align:center;padding:40px 10px}
+</style>
+</head>
+<body class="p-board">
+<header><div class="in"><a class="logo" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 1.5l5.4 5.5h7.6v7.6l5.5 5.4-5.5 5.4v7.6h-7.6L20 38.5l-5.4-5.5H7v-7.6L1.5 20 7 14.6V7h7.6z" fill="#C9A227"/><path d="M20 14.5c-3-2-6.8-2.6-10-1.6v12.4c3.2-1 7-.4 10 1.6zm0 0c3-2 6.8-2.6 10-1.6v12.4c-3.2-1-7-.4-10 1.6z" fill="#123b2e"/></svg><span>صاحبي القرآن<small>السبورة</small></span></a></div></header>
+<main class="in">
+<section id="vMsg" class="card narrow wait"><p id="msg">جارٍ التحميل…</p></section>
+<section id="vBoard" hidden>
+  <div class="bd-bar" id="tbar" hidden>
+    <div class="grp" role="group" aria-label="نوع السبورة"><button id="mM" aria-pressed="true">المصحف</button><button id="mB" aria-pressed="false">سبورة بيضاء</button></div>
+    <div class="grp" id="pgNav"><button id="pPrev" title="الصفحة السابقة" aria-label="الصفحة السابقة">→</button><input id="pNo" type="number" min="1" max="604" value="582" aria-label="رقم الصفحة" style="width:76px"><button id="pNext" title="الصفحة التالية" aria-label="الصفحة التالية">←</button><select id="sur" aria-label="انتقل إلى سورة"><option value="">سورة…</option></select></div>
+    <div class="grp" role="group" aria-label="الأداة"><button id="tPick" aria-pressed="true">تحديد آية</button><button id="tErr" aria-pressed="false">موضع خطأ</button><button id="tPen" aria-pressed="false">قلم</button></div>
+    <div class="grp" role="group" aria-label="اللون"><button class="sw" data-c="#1F5F4A" style="background:#1F5F4A" aria-label="أخضر" aria-pressed="true"></button><button class="sw" data-c="#C0392B" style="background:#C0392B" aria-label="أحمر" aria-pressed="false"></button><button class="sw" data-c="#C9A227" style="background:#C9A227" aria-label="ذهبي" aria-pressed="false"></button></div>
+    <div class="grp"><button id="bUndo">تراجع</button><button id="bClear">امسح الرسم</button></div>
+  </div>
+  <div class="bd-bar"><span class="bd-st" id="st"></span></div>
+  <div class="wrap" id="wrap"><div class="stage" id="stage"><div class="board-bg" id="bbg" hidden></div><div class="mushaf" id="mus"></div><canvas id="cv" width="1600" height="2120"></canvas></div></div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+{
+const C=window.SAHBI_CONFIG||{};
+const $=id=>document.getElementById(id);
+const Q='https://api.quran.com/api/v4/';
+const qs=new URLSearchParams(location.search);
+const say=t=>{$('vMsg').hidden=false;$('vBoard').hidden=true;$('msg').innerHTML=t};
+const W=800,H=1060;
+let sb,ch,isT=false,tool='pick',color='#1F5F4A';
+// الحالة اللي بتتبث للطلاب: نوع السبورة، الصفحة، الآيات المحددة، والرسم
+const S={mode:'m',page:582,hl:{},strokes:[]};
+const cache={},chapters={};let basmala='';
+
+async function boot(){
+ if(!window.supabase||!C.supabaseUrl){say('السبورة غير متصلة.');return}
+ sb=window.supabase.createClient(C.supabaseUrl,C.supabaseAnonKey,{auth:{persistSession:true}});
+ const {data:{session}}=await sb.auth.getSession();
+ if(!session){say('سجّل الدخول أولًا من <a href="student.html">صفحة الطالب</a> أو <a href="teacher.html">بوابة المعلّم</a>، ثم افتح السبورة من هناك.');return}
+ let key=null;
+ if(qs.get('h')){
+  isT=true;
+  const {data}=await sb.from('halaqa_live').select('board_key').eq('halaqa_id',qs.get('h')).maybeSingle();
+  key=data&&data.board_key;
+  if(!key){say('لا تملك صلاحية سبورة هذه الحلقة.');return}
+ }else if(qs.get('s')){
+  const {data}=await sb.rpc('board_key',{sid:qs.get('s')});
+  key=data;
+  if(!key){say('تُفتح السبورة وقت الحصة فقط، قبل بدايتها بعشر دقائق. ارجع إلى <a href="student.html">صفحتك</a>.');return}
+ }else{say('افتح السبورة من صفحتك أو من بوابة المعلّم.');return}
+ document.body.classList.toggle('is-t',isT);$('tbar').hidden=!isT;
+ $('vMsg').hidden=true;$('vBoard').hidden=false;fit();
+ await loadChapters();
+ ch=sb.channel('board-'+key,{config:{broadcast:{self:false}}});
+ ch.on('broadcast',{event:'state'},({payload})=>{if(!isT){Object.assign(S,payload);draw()}})
+   .on('broadcast',{event:'stroke'},({payload})=>{if(!isT){S.strokes.push(payload);paint()}})
+   .on('broadcast',{event:'hello'},()=>{if(isT)push()})
+   .subscribe(st=>{
+     if(st==='SUBSCRIBED'){status(true);if(!isT)ch.send({type:'broadcast',event:'hello',payload:{}});}
+     else if(st==='CHANNEL_ERROR'||st==='TIMED_OUT'||st==='CLOSED')status(false);
+   });
+ if(isT){$('pNo').value=S.page;wire()}
+ draw();
+}
+function status(ok){$('st').innerHTML=ok?(isT?'<b>متصل</b> · الطلاب يرون ما تعرضه الآن':'<b>متصل</b> · المعلّم يتحكّم في السبورة'):'جارٍ الاتصال…'}
+function push(){if(ch)ch.send({type:'broadcast',event:'state',payload:S})}
+
+async function loadChapters(){
+ try{const r=await fetch(Q+'chapters?language=ar').then(r=>r.json());
+  for(const c of r.chapters)chapters[c.id]=c;
+  $('sur').innerHTML='<option value="">سورة…</option>'+r.chapters.map(c=>'<option value="'+c.pages[0]+'">'+c.id+'. '+c.name_arabic+'</option>').join('');
+  const b=await fetch(Q+'verses/by_key/1:1?fields=text_uthmani').then(r=>r.json());basmala=b.verse.text_uthmani;
+ }catch(e){}
+}
+async function page(n){
+ if(cache[n])return cache[n];
+ const r=await fetch(Q+'verses/by_page/'+n+'?fields=text_uthmani&per_page=50').then(r=>r.json());
+ return cache[n]=r.verses;
+}
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+async function draw(){
+ $('bbg').hidden=S.mode!=='b';$('mus').hidden=S.mode!=='m';
+ if(isT){$('mM').setAttribute('aria-pressed',S.mode==='m');$('mB').setAttribute('aria-pressed',S.mode==='b');$('pgNav').hidden=S.mode!=='m';$('tPick').disabled=$('tErr').disabled=S.mode!=='m';if(S.mode!=='m'&&tool!=='pen')setTool('pen')}
+ if(S.mode==='m'){
+  const p=S.page;let vs;
+  try{vs=await page(p)}catch(e){$('mus').innerHTML='<p class="wait">تعذّر تحميل الصفحة. تحقّق من الاتصال.</p>';paint();return}
+  if(p!==S.page)return;
+  let h='';
+  for(const v of vs){
+   const [s,a]=v.verse_key.split(':').map(Number);
+   if(a===1){h+='<span class="sh">سورة '+((chapters[s]||{}).name_arabic||'')+'</span>';if(s!==1&&s!==9&&basmala)h+='<span class="bs">'+basmala+'</span>'}
+   h+='<span class="ay'+(S.hl[v.verse_key]==='h'?' hl':S.hl[v.verse_key]==='e'?' err':'')+'" data-k="'+v.verse_key+'">'+v.text_uthmani+' <span class="n">﴿'+ar(a)+'﴾</span></span> ';
+  }
+  $('mus').innerHTML=h+'<div class="pg">'+ar(p)+'</div>';
+  // لو الصفحة أطول من الإطار نصغّر الخط شوية (بنفس الطريقة عند الكل عشان الرسم يفضل في مكانه)
+  await document.fonts.ready;const m=$('mus');let fs=31;m.style.fontSize=fs+'px';while(m.scrollHeight>m.clientHeight&&fs>20){fs--;m.style.fontSize=fs+'px'}
+ }
+ paint();
+}
+// الرسم بإحداثيات من 0 لـ 1 عشان يطلع في نفس المكان على كل الشاشات
+const cv=$('cv'),cx=cv.getContext('2d');
+function paint(){cx.clearRect(0,0,cv.width,cv.height);for(const s of S.strokes)line(s)}
+function line(s){if(s.p.length<2)return;cx.strokeStyle=s.c;cx.lineWidth=s.w*2;cx.lineCap=cx.lineJoin='round';cx.beginPath();cx.moveTo(s.p[0][0]*cv.width,s.p[0][1]*cv.height);for(const q of s.p.slice(1))cx.lineTo(q[0]*cv.width,q[1]*cv.height);cx.stroke()}
+function fit(){const w=$('wrap').clientWidth,k=w/W;$('stage').style.transform='scale('+k+')';$('wrap').style.height=(H*k)+'px'}
+addEventListener('resize',fit);
+function setTool(t){tool=t;for(const[id,v]of[['tPick','pick'],['tErr','err'],['tPen','pen']])$(id).setAttribute('aria-pressed',t===v);document.body.classList.toggle('tool-pick',t!=='pen')}
+function go(n){n=Math.max(1,Math.min(604,+n||1));if(n===S.page)return;S.page=n;S.hl={};S.strokes=[];$('pNo').value=n;draw();push()}
+function wire(){
+ setTool('pick');
+ $('mM').onclick=()=>{S.mode='m';S.strokes=[];setTool('pick');draw();push()};
+ $('mB').onclick=()=>{S.mode='b';S.strokes=[];setTool('pen');draw();push()};
+ $('pPrev').onclick=()=>go(S.page-1);$('pNext').onclick=()=>go(S.page+1);
+ $('pNo').onchange=e=>go(e.target.value);
+ $('sur').onchange=e=>{if(e.target.value)go(e.target.value);e.target.value=''};
+ $('tPick').onclick=()=>setTool('pick');$('tErr').onclick=()=>setTool('err');$('tPen').onclick=()=>setTool('pen');
+ document.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{color=b.dataset.c;document.querySelectorAll('.sw').forEach(x=>x.setAttribute('aria-pressed',x===b));setTool('pen')});
+ $('bUndo').onclick=()=>{S.strokes.pop();paint();push()};
+ $('bClear').onclick=()=>{S.strokes=[];paint();push()};
+ $('mus').onclick=e=>{const a=e.target.closest('.ay');if(!a||tool==='pen')return;const k=a.dataset.k,v=tool==='err'?'e':'h';if(S.hl[k]===v)delete S.hl[k];else S.hl[k]=v;draw();push()};
+ let cur=null;
+ const pt=e=>{const r=cv.getBoundingClientRect();return[+((e.clientX-r.left)/r.width).toFixed(4),+((e.clientY-r.top)/r.height).toFixed(4)]};
+ cv.onpointerdown=e=>{if(tool!=='pen')return;cv.setPointerCapture(e.pointerId);cur={c:color,w:color==='#C9A227'?8:4,p:[pt(e)]}};
+ cv.onpointermove=e=>{if(!cur)return;const q=pt(e),l=cur.p[cur.p.length-1];if(Math.abs(q[0]-l[0])+Math.abs(q[1]-l[1])<.002)return;cur.p.push(q);cx.strokeStyle=cur.c;cx.lineWidth=cur.w*2;cx.lineCap='round';cx.beginPath();cx.moveTo(l[0]*cv.width,l[1]*cv.height);cx.lineTo(q[0]*cv.width,q[1]*cv.height);cx.stroke()};
+ cv.onpointerup=cv.onpointercancel=()=>{if(!cur)return;if(cur.p.length>1){S.strokes.push(cur);ch&&ch.send({type:'broadcast',event:'stroke',payload:cur})}cur=null};
+}
+boot();
+}
+</script>
+</body>
+</html>
