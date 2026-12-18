@@ -70,6 +70,8 @@
       <div id="currBody"></div>
     </div>
   </details>
+  <details class="card livecfg" id="recs"><summary>التسميعات الصوتية <small id="recSum"></small></summary><div id="recBody" style="margin-top:12px"></div></details>
+  <details class="card livecfg" id="plans"><summary>خطط الحفظ <small id="planSum"></small></summary><div id="planBody" style="margin-top:12px"></div></details>
   <details class="card livecfg" id="use" hidden><summary>استخدام المنصة هذا الأسبوع <small id="useSum"></small></summary><div id="useBody" style="margin-top:12px"></div></details>
   <details class="card livecfg" id="acc" hidden><summary>حسابات الطلاب وأولياء الأمور <small id="accSum"></small></summary><div id="accBody" style="margin-top:12px"></div></details>
   <div class="sum" id="sum"></div>  <div class="card order" id="order" aria-live="polite"></div>
@@ -137,6 +139,7 @@ async function load(){
   if(e){$('list').innerHTML='';note($('saveMsg'),'err','تعذّر تحميل خطة التسميع: '+e.message);return}
   for(const r of rp.data||[])(RP[r.student_id]||(RP[r.student_id]={}))[r.page]=r;
   for(const r of hl.data||[])(HL[r.student_id]||(HL[r.student_id]=[])).push(r);
+  const pl=await sb.from('hifz_plans').select('*').in('student_id',ids);PLANS={};for(const r of pl.data||[])PLANS[r.student_id]=r;
   LASTJ=(lj.data||[]).length?lj.data[0].review_juz:null;
   const wd=await sb.from('wird_days').select('student_id,day,done,stars,note').in('student_id',ids).gte('day',wkStart(day)).lte('day',addDay(wkStart(day),6));
   for(const r of wd.data||[])(WDAYS[r.student_id]||(WDAYS[r.student_id]={}))[r.day]=r;
@@ -144,7 +147,7 @@ async function load(){
   JOINS={};for(const r of sj.data||[])if(!JOINS[r.student_id])JOINS[r.student_id]=r.joined_at;
  }
  ARR={};for(const s of students){const r=rows[s.id]||{};if(r.attendance&&r.attendance!=='حاضر')continue;const a=[];if(JOINS[s.id])a.push({t:+new Date(JOINS[s.id]),src:'من المنصة'});if(r.arrived_at)a.push({t:+new Date(r.arrived_at),src:'سجّله المعلم'});if(a.length)ARR[s.id]=a.sort((x,y)=>x.t-y.t)[0]}
- setCJ(day);render();hist();loadLive(hid);loadCurr(hid);loadAcc(hid);loadUse(hid);
+ setCJ(day);render();hist();loadLive(hid);loadCurr(hid);loadAcc(hid);loadUse(hid);drawPlans();loadRecs();
 }
 
 // ورد البيت اللي الطالب أو ولي أمره بيسجله (قراءة بس)
@@ -152,7 +155,7 @@ let WDAYS={},JOINS={},ARR={};
 const DAYN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 async function loadLive(hid){
  $('bBoard').href='board.html?h='+encodeURIComponent(hid);
- const {data}=await sb.from('halaqa_live').select('*').eq('halaqa_id',hid).maybeSingle();const l=data||{days:[],minutes:90};
+ const {data}=await sb.from('halaqa_live').select('*').eq('halaqa_id',hid).maybeSingle();const l=data||{days:[],minutes:90};PERWEEK=Math.max(1,(l.days||[]).length);drawPlans();
  $('lUrl').value=l.meet_url||'';$('lTime').value=(l.start_time||'').slice(0,5);$('lMin').value=l.minutes||90;
  $('lDays').innerHTML=DAYN.map((n,i)=>'<label><input type="checkbox" value="'+i+'"'+((l.days||[]).includes(i)?' checked':'')+'> '+n+'</label>').join('');
  $('liveSum').textContent=(l.days||[]).length&&l.start_time?'· '+l.days.map(i=>DAYN[i]).join('، ')+' '+l.start_time.slice(0,5)+(l.meet_url?'':' · بلا رابط'):'· لم يُحدَّد بعد';note($('lMsg'),'','')}
@@ -263,6 +266,75 @@ $('cApprove').onclick=async()=>{const d=CUR,on=!d.approved;
  const {error}=await sb.from('lessons').update({approved:on,approved_at:on?new Date().toISOString():null,approved_by:on?me.id:null,updated_at:new Date().toISOString()}).eq('id',d.id);
  if(error){note($('cMsg'),'err','لم يُحفظ: '+error.message);return}
  d.approved=on;drawDoc();note($('cMsg'),'ok',on?'اعتُمد، ويراه الطلاب الآن.':'أُلغي الاعتماد.');loadCurr($('hq').value)};
+// ===== خطط الحفظ: الهدف وعدد صفحاته وكمية كل حصة، والمنصة تحسب التقدّم والموعد المتوقع =====
+let PLANS={},PERWEEK=1,PEDIT=null;
+const PER={0.25:'ربع صفحة',0.5:'نصف صفحة',1:'صفحة',1.5:'صفحة ونصف',2:'صفحتان',3:'ثلاث صفحات'};
+const JZP=[...Array(30)].map((_,i)=>{const n=i+1;return n===1?[1,21]:n===30?[582,604]:[2+(n-1)*20,21+(n-1)*20]});
+const JZN=[...Array(30)].map((_,i)=>String(i+1)+({27:' (قد سمع)',28:' (تبارك)',29:' (عمّ)'}[i]||''));
+const nn=n=>{n=+n;return Number.isInteger(n)?String(n):String(+n.toFixed(2))};
+function planStat(sid){const p=PLANS[sid];if(!p)return null;
+ const n=(HL[sid]||[]).filter(x=>x.status==='تم'&&x.session_date>=p.start_date).length;
+ const done=Math.min(+p.total_pages,+p.done_before+n*+p.per_session),left=Math.ceil((+p.total_pages-done)/+p.per_session-1e-9);
+ const f=new Date();f.setDate(f.getDate()+Math.ceil(left/PERWEEK)*7);
+ return {p,done,pct:Math.round(100*done/+p.total_pages),left,fin:f.getDate()+'/'+(f.getMonth()+1)+'/'+f.getFullYear()}}
+function planLine(sid){const s=planStat(sid);if(!s)return '';
+ return '<p class="last plan-line">الخطة: <b>'+esc(s.p.target)+'</b> · '+nn(s.done)+' من '+nn(s.p.total_pages)+' صفحة ('+s.pct+'%) · '+(s.left>0?'كل حصة '+esc(PER[+s.p.per_session]||'')+' · بقي نحو '+s.left+' حصة':'أُتمّ الهدف')+'</p>'}
+function drawPlans(){
+ if(!$('planBody'))return;const withP=students.filter(s=>PLANS[s.id]).length;
+ $('planSum').textContent=students.length?'· '+withP+' من '+students.length+' طالب لهم خطة':'';
+ const row=s=>{const st=planStat(s.id);return '<tr><td>'+esc(s.full_name)+'</td><td>'+(st?esc(st.p.target)+(st.p.reached?'<br><small>وصل إلى: '+esc(st.p.reached)+'</small>':''):'<span class="no">—</span>')+'</td><td>'+(st?'<div class="pbar sm"><i style="width:'+st.pct+'%"></i></div>'+nn(st.done)+' من '+nn(st.p.total_pages)+(st.left>0?' · متوقع '+st.fin:' · أُتمّ'):'')+'</td><td><button type="button" class="btn ghost small" data-pl="'+esc(s.id)+'">'+(st?'عدّل':'ضع خطة')+'</button></td></tr>'};
+ $('planBody').innerHTML='<p class="last">المحفوظ يُحسب تلقائيًا: ما حفظه قبل الخطة + عدد الحصص التي سُجّل فيها الحفظ "تم" من بداية الخطة × مقدار الحصة. يرى الطالب وولي الأمر الخطة وشريط التقدّم.</p><div id="planForm"></div>'+
+  '<div class="acc-wrap"><table class="acc"><thead><tr><th>الطالب</th><th>الهدف</th><th>التقدّم</th><th></th></tr></thead><tbody>'+students.map(row).join('')+'</tbody></table></div>';
+ $('planBody').querySelector('tbody').onclick=e=>{const b=e.target.closest('[data-pl]');if(b)planForm(b.dataset.pl)};
+ if(PEDIT)planForm(PEDIT);
+}
+function planForm(sid){PEDIT=sid;const s=students.find(x=>x.id===sid);if(!s){PEDIT=null;return}const p=PLANS[sid]||{per_session:0.5,done_before:0,start_date:today()};
+ const f=$('planForm');f.innerHTML='<div class="pform"><h4>خطة '+esc(s.full_name)+'</h4>'+
+  '<div class="two"><div><label for="pfJ">اختر جزءًا <span style="font-weight:400;color:var(--mute)">(يملأ الهدف وعدد الصفحات)</span></label><select id="pfJ"><option value="">—</option>'+JZP.map((r,i)=>'<option value="'+i+'">الجزء '+JZN[i]+' · '+(r[1]-r[0]+1)+' صفحة</option>').join('')+'</select></div>'+
+  '<div><label for="pfT">الهدف</label><input id="pfT" maxlength="80" value="'+esc(p.target||'')+'" placeholder="مثال: ختم جزء تبارك"></div></div>'+
+  '<div class="two"><div><label for="pfN">عدد صفحات الهدف</label><input id="pfN" type="number" min="0.25" max="604" step="0.25" value="'+(p.total_pages||'')+'"></div>'+
+  '<div><label for="pfD">المحفوظ منه قبل الخطة <span style="font-weight:400;color:var(--mute)">(صفحات)</span></label><input id="pfD" type="number" min="0" max="604" step="0.25" value="'+(+p.done_before||0)+'"></div></div>'+
+  '<div class="two"><div><label for="pfP">مقدار كل حصة</label><select id="pfP">'+Object.keys(PER).map(k=>'<option value="'+k+'"'+(+k===+p.per_session?' selected':'')+'>'+PER[k]+'</option>').join('')+'</select></div>'+
+  '<div><label for="pfR">وصل الحفظ إلى <span style="font-weight:400;color:var(--mute)">(السورة والآية)</span></label><input id="pfR" maxlength="80" value="'+esc(p.reached||'')+'" placeholder="مثال: الملك آية 15"></div></div>'+
+  '<div class="two"><div><label for="pfS">بداية الخطة</label><input id="pfS" type="date" value="'+esc(p.start_date||today())+'"></div><div></div></div>'+
+  '<div><button type="button" class="btn" id="pfSave">احفظ الخطة</button> <button type="button" class="btn ghost" id="pfCancel">إلغاء</button>'+(PLANS[sid]?' <button type="button" class="btn ghost" id="pfDel">احذف الخطة</button>':'')+' <span id="pfMsg" aria-live="polite"></span></div></div>';
+ $('pfJ').onchange=()=>{const i=$('pfJ').value;if(i==='')return;const r=JZP[+i];$('pfT').value='ختم الجزء '+JZN[+i];$('pfN').value=r[1]-r[0]+1};
+ $('pfCancel').onclick=()=>{PEDIT=null;f.innerHTML=''};
+ if($('pfDel'))$('pfDel').onclick=async()=>{if(!confirm('حذف خطة '+s.full_name+'؟'))return;const {error}=await sb.from('hifz_plans').delete().eq('student_id',sid);
+  if(error){note($('pfMsg'),'err','لم تُحذف: '+error.message);return}delete PLANS[sid];PEDIT=null;drawPlans();refreshPlanLines()};
+ $('pfSave').onclick=async()=>{const row={student_id:sid,target:$('pfT').value.trim(),total_pages:+$('pfN').value,done_before:+$('pfD').value||0,per_session:+$('pfP').value,reached:$('pfR').value.trim()||null,start_date:$('pfS').value||today(),updated_at:new Date().toISOString()};
+  if(row.target.length<2){note($('pfMsg'),'err','اكتب الهدف.');return}
+  if(!(row.total_pages>0)){note($('pfMsg'),'err','اكتب عدد صفحات الهدف.');return}
+  if(row.done_before>row.total_pages){note($('pfMsg'),'err','المحفوظ قبل الخطة أكبر من عدد صفحات الهدف.');return}
+  $('pfSave').disabled=true;const {error}=await sb.from('hifz_plans').upsert(row,{onConflict:'student_id'});$('pfSave').disabled=false;
+  if(error){note($('pfMsg'),'err','لم تُحفظ: '+error.message);return}
+  PLANS[sid]=row;PEDIT=null;drawPlans();refreshPlanLines();note($('planForm'),'ok','حُفظت خطة '+s.full_name+'.')};
+ f.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function refreshPlanLines(){for(const el of document.querySelectorAll('.st')){const b=el.querySelector('.box h4');if(!b)continue;const o=b.parentNode.querySelector('.plan-line');if(o)o.remove();const t=planLine(el.dataset.id);if(t)b.insertAdjacentHTML('afterend',t)}}
+// ===== التسميعات الصوتية: الطالب يرسل، والمعلم يسمع ويقيّم. تُحذف تلقائيًا بعد 30 يومًا =====
+async function loadRecs(){
+ const ids=students.map(s=>s.id);if(!ids.length){$('recSum').textContent='';$('recBody').innerHTML='';return}
+ const since=new Date(Date.now()-30*864e5).toISOString();
+ const {data,error}=await sb.from('recitations').select('id,student_id,path,seconds,label,created_at,rating,teacher_note,heard_at').in('student_id',ids).gte('created_at',since).order('created_at',{ascending:false}).limit(80);
+ if(error){$('recBody').innerHTML='<p class="last">تعذّر التحميل: '+esc(error.message)+'</p>';return}
+ const nm={};for(const s of students)nm[s.id]=s.full_name;const fresh=data.filter(r=>!r.heard_at).length;
+ $('recSum').innerHTML=data.length?'· '+(fresh?'<b class="newc">'+fresh+' جديد</b> · ':'')+data.length+' في آخر 30 يومًا':'· لا توجد تسميعات';
+ if(fresh)$('recs').open=true;
+ const mm=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+ $('recBody').innerHTML=data.length?'<p class="last">اضغط «استمع»، ثم ضع التقييم والملاحظة واضغط «تم الاستماع». يرى الطالب وولي الأمر التقييم والملاحظة.</p>'+data.map(r=>'<div class="ritem'+(r.heard_at?'':' new')+'" data-id="'+r.id+'"><div class="rhead"><b>'+esc(nm[r.student_id]||r.student_id)+'</b> · '+esc(r.label||'تسميع')+'<small>'+new Date(r.created_at).toLocaleString('ar-EG',{day:'numeric',month:'numeric',hour:'numeric',minute:'2-digit'})+(r.seconds?' · '+mm(r.seconds):'')+(r.heard_at?' · سُمع':' · جديد')+'</small></div>'+
+  '<div class="rbody"><button type="button" class="btn ghost small" data-play="'+esc(r.path)+'">استمع</button>'+
+  '<span class="stars rs" data-v="'+(r.rating||'')+'">'+[5,4,3,2,1].map(n=>'<button type="button" data-n="'+n+'" aria-label="'+n+' من 5">★</button>').join('')+'</span>'+
+  '<input class="rnote" maxlength="200" placeholder="ملاحظة للطالب (اختياري)" value="'+esc(r.teacher_note||'')+'"><button type="button" class="btn small" data-ok>تم الاستماع</button><span class="rmsg"></span></div></div>').join(''):'<p class="last">لم يرسل أحد من طلاب الحلقة تسميعًا صوتيًا في آخر 30 يومًا.</p>';
+ for(const st of $('recBody').querySelectorAll('.stars')){paint(st);st.onclick=e=>{const b=e.target.closest('button');if(!b)return;st.dataset.v=st.dataset.v===b.dataset.n?'':b.dataset.n;paint(st)}}
+ $('recBody').onclick=async e=>{const p=e.target.closest('[data-play]');
+  if(p){const {data:u,error}=await sb.storage.from('recitations').createSignedUrl(p.dataset.play,900);if(error){alert('تعذّر تشغيل التسجيل: '+error.message);return}
+   const a=document.createElement('audio');a.controls=true;a.src=u.signedUrl;a.className='rplay';p.replaceWith(a);a.play().catch(()=>{});return}
+  const k=e.target.closest('[data-ok]');if(!k)return;const it=k.closest('.ritem'),v=it.querySelector('.stars').dataset.v;
+  k.disabled=true;const {error}=await sb.from('recitations').update({rating:v?+v:null,teacher_note:it.querySelector('.rnote').value.trim()||null,heard_at:new Date().toISOString()}).eq('id',it.dataset.id);k.disabled=false;
+  const m=it.querySelector('.rmsg');if(error){m.textContent='لم يُحفظ: '+error.message;m.className='rmsg err';return}
+  m.textContent='حُفظ ✓';m.className='rmsg ok';it.classList.remove('new');const f=$('recBody').querySelectorAll('.ritem.new').length;$('recSum').innerHTML='· '+(f?'<b class="newc">'+f+' جديد</b> · ':'')+$('recBody').querySelectorAll('.ritem').length+' في آخر 30 يومًا'};
+}
 function render(){
  if(!students.length){$('list').innerHTML='<div class="card">لا يوجد طلاب في هذه الحلقة على المنصة بعد.</div>';$('sum').textContent='';return}
  const day=$('dt').value;
@@ -272,7 +344,7 @@ function render(){
   const sv=hToday||{surah:hLast?hLast.surah:'',segment:hLast?hLast.next_task:''};
   return '<div class="st'+(a&&a!=='حاضر'?' absent':'')+'" data-id="'+esc(s.id)+'" data-sel="'+(pToday?pToday.page:'')+'"><h3><span><i class="ord"></i>'+esc(s.full_name)+'</span> <small>'+(r.id?'مسجَّل':'')+'</small>'+(JOINS[s.id]?' <small class="joined">دخل من المنصة '+new Date(JOINS[s.id]).toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'})+'</small>':'')+'</h3>'+homeWird(s.id,day)+
   '<div class="att" role="radiogroup" aria-label="الحضور">'+['حاضر','غائب','غائب بعذر'].map(v=>'<label><input type="radio" name="a_'+esc(s.id)+'" value="'+v+'"'+(a===v?' checked':'')+'> '+v+'</label>').join('')+'</div>'+
-  '<div class="box"><h4>الحفظ الجديد</h4>'+
+  '<div class="box"><h4>الحفظ الجديد</h4>'+planLine(s.id)+
    '<p class="last">'+(hLast?'آخر تسميع ('+esc(hLast.session_date)+'): <b>'+esc([hLast.surah,hLast.segment].filter(Boolean).join(' · '))+'</b> — '+esc(hLast.status||'')+(hLast.next_task?'<br>المطلوب اليوم: <b>'+esc(hLast.next_task)+'</b>':''):'لا يوجد حفظ جديد مسجَّل بعد.')+'</p>'+
    '<div class="two"><div><label>السورة</label><input data-k="h_surah" maxlength="60" value="'+esc(sv.surah||'')+'"></div><div><label>المقطع</label><input data-k="h_segment" maxlength="120" value="'+esc(sv.segment||'')+'"></div></div>'+
    rad('h_'+s.id,hToday&&hToday.status)+

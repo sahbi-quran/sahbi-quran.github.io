@@ -277,3 +277,64 @@ table.acc .okc{color:var(--g);font-weight:700}
 .mk button{font:500 13px "IBM Plex Sans Arabic",sans-serif;padding:4px 10px;min-height:32px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mute);cursor:pointer}
 .mk button[aria-pressed="true"]{background:var(--red-soft);border-color:var(--red);color:var(--red)}
 table.acc .no{color:var(--line)}
+
+/* خطة الحفظ */
+.plan h3,.voice h3,.push h3{color:var(--g);margin:0 0 8px}
+.plan-t{margin:0 0 8px}
+.pbar{height:14px;border-radius:999px;background:var(--soft);overflow:hidden;border:1px solid var(--line)}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--g),#2f8a6b);border-radius:999px}
+.pbar.sm{height:8px;margin-bottom:4px;min-width:120px}
+.plan-n{margin:6px 0;font-size:15px}
+.plan-l{margin:0;padding-inline-start:18px;color:var(--ink);font-size:15px}
+.plan-l li{margin:3px 0}
+.plan-l .ok{color:var(--g);font-weight:700}
+.plan-line{background:var(--soft);border-radius:8px;padding:6px 10px}
+.pform{border:1px solid var(--line);border-radius:var(--r);padding:12px;margin:10px 0;background:var(--card);display:grid;gap:10px}
+.pform h4{margin:0;color:var(--g)}
+.plan,.voice,.push{margin-top:14px}
+/* التسميع الصوتي */
+.rec{margin:10px 0;display:grid;gap:10px}
+.rec-go{display:inline-flex;align-items:center;gap:8px}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--red);display:inline-block}
+.dot.live{animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.25}}
+.rec-on{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:600}
+.rec-on b{font-variant-numeric:tabular-nums}
+.rplay{width:100%;max-width:420px;height:40px}
+.rec-act{display:flex;gap:8px;flex-wrap:wrap}
+.ritem{border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0;background:var(--card)}
+.ritem.new{border-color:var(--gold);background:var(--gold-soft)}
+.rhead{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.rhead small{color:var(--mute)}
+.rbody{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.rbody .heard{color:var(--g);font-weight:600}
+.rbody .wait{color:var(--mute)}
+.stars-t{color:var(--gold)}
+.tnote{margin:6px 0 0;font-size:15px}
+.rnote{flex:1;min-width:180px}
+.rmsg.ok{color:var(--g)}.rmsg.err{color:var(--red)}
+.newc{color:var(--red)}
+.stars.rs{display:inline-flex}
+/* التنبيهات */
+.push .on{color:var(--g);font-weight:600}
+.chk{display:flex;align-items:center;gap:8px;margin:6px 0;font-weight:500}
+.chk input{width:20px;height:20px}
+
+/* مراتب مسار الفتيان */
+.rk-now{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#123b2e,#1F5F4A);color:#fff;border-radius:18px;padding:16px}
+.rk-now .em{flex:none;width:76px;height:76px}
+.rk-now small{opacity:.85;display:block}
+.rk-now b{display:block;font:700 28px Amiri,serif;color:#f3d77a}
+.rk-bar{height:10px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.rk-bar i{display:block;height:100%;background:#f3d77a}
+.rk-ladder{display:grid;gap:10px;margin-top:12px}
+.rk{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.rk.got{border-color:var(--g);background:var(--soft)}
+.rk.cur{border:2px solid var(--gold);background:#fffaf0}
+.rk .em{width:52px;height:52px}
+.rk b{font-size:18px}
+.rk p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.rk .tag{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap;background:#eee;color:#888}
+.rk.got .tag{background:var(--g);color:#fff}
+.rk.cur .tag{background:var(--gold);color:#fff}
+.rk.lock .em{filter:grayscale(1);opacity:.45}
