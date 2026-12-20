@@ -7,7 +7,7 @@
 <title>بوابة المعلّم · صاحبي القرآن</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="sahbi.css?v=20">
+<link rel="stylesheet" href="sahbi.css?v=21">
 <link rel="manifest" href="teacher.webmanifest">
 <meta name="theme-color" content="#1F5F4A">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -70,6 +70,10 @@
       <div id="currBody"></div>
     </div>
   </details>
+  <details class="card livecfg" id="quizT"><summary>المسابقة المباشرة <small id="quizSum"></small></summary><div id="quizBody" style="margin-top:12px"></div></details>
+  <details class="card livecfg" id="hwT"><summary>الواجبات <small id="hwSum"></small></summary><div id="hwBody" style="margin-top:12px"></div></details>
+  <details class="card livecfg" id="askT"><summary>صندوق الأسئلة <small id="askSum"></small></summary><div id="askBody" style="margin-top:12px"></div></details>
+  <details class="card livecfg" id="bankT"><summary>بنك الأسئلة <small id="bankSum"></small></summary><div id="bankBody" style="margin-top:12px"></div></details>
   <details class="card livecfg" id="recs"><summary>التسميعات الصوتية <small id="recSum"></small></summary><div id="recBody" style="margin-top:12px"></div></details>
   <details class="card livecfg" id="plans"><summary>خطط الحفظ <small id="planSum"></small></summary><div id="planBody" style="margin-top:12px"></div></details>
   <details class="card livecfg" id="use" hidden><summary>استخدام المنصة هذا الأسبوع <small id="useSum"></small></summary><div id="useBody" style="margin-top:12px"></div></details>
@@ -85,7 +89,7 @@
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
-<script src="md.js"></script>
+<script src="md.js"></script><script src="interact-teacher.js?v=21"></script>
 <script>
 {
 const C=window.SAHBI_CONFIG||{};
@@ -147,7 +151,7 @@ async function load(){
   JOINS={};for(const r of sj.data||[])if(!JOINS[r.student_id])JOINS[r.student_id]=r.joined_at;
  }
  ARR={};for(const s of students){const r=rows[s.id]||{};if(r.attendance&&r.attendance!=='حاضر')continue;const a=[];if(JOINS[s.id])a.push({t:+new Date(JOINS[s.id]),src:'من المنصة'});if(r.arrived_at)a.push({t:+new Date(r.arrived_at),src:'سجّله المعلم'});if(a.length)ARR[s.id]=a.sort((x,y)=>x.t-y.t)[0]}
- setCJ(day);render();hist();loadLive(hid);loadCurr(hid);loadAcc(hid);loadUse(hid);drawPlans();loadRecs();
+ setCJ(day);render();hist();loadLive(hid);loadCurr(hid);loadAcc(hid);loadUse(hid);drawPlans();loadRecs();SahbiTeach({sb,me,hid,students,juz:juzOf($('cj').value)});
 }
 
 // ورد البيت اللي الطالب أو ولي أمره بيسجله (قراءة بس)

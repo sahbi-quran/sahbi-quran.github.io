@@ -57,7 +57,7 @@ window.SahbiVoice=async function(sb,sid,box,opt){
  if(!canRec)return;
  const mime=pickMime();
  if(mime===null||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){R.innerHTML='<p class="empty">هذا المتصفح لا يدعم التسجيل. جرّب متصفح Chrome أو Safari حديثًا.</p>';return}
- let mr=null,chunks=[],t0=0,tick=null,blob=null,secs=0,stream=null;
+ let hw=null,mr=null,chunks=[],t0=0,tick=null,blob=null,secs=0,stream=null;
  const idle=()=>{R.innerHTML='<button type="button" class="btn rec-go" data-go><span class="dot"></span> ابدأ التسجيل</button><div data-m></div>';R.querySelector('[data-go]').onclick=start};
  const stopAll=()=>{clearInterval(tick);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null};
  async function start(){
@@ -73,17 +73,20 @@ window.SahbiVoice=async function(sb,sid,box,opt){
  }
  function review(){
   const url=URL.createObjectURL(blob);
-  R.innerHTML='<audio controls src="'+url+'" class="rplay"></audio><div><label>ماذا سمّعت؟</label><input data-lbl maxlength="80" value="'+esc(opt.task||'')+'" placeholder="مثال: سورة الملك 1–15"></div>'+
+  R.innerHTML='<audio controls src="'+url+'" class="rplay"></audio><div><label>ماذا سمّعت؟</label><input data-lbl maxlength="80" value="'+esc(hw?hw.label:opt.task||'')+'" placeholder="مثال: سورة الملك 1–15"></div>'+
    '<div class="rec-act"><button type="button" class="btn" data-send>أرسل إلى المعلّم</button> <button type="button" class="btn ghost" data-again>أعد التسجيل</button></div><div data-m aria-live="polite"></div>';
   R.querySelector('[data-again]').onclick=()=>{URL.revokeObjectURL(url);blob=null;idle()};
   R.querySelector('[data-send]').onclick=async()=>{const b=R.querySelector('[data-send]');b.disabled=true;const m=R.querySelector('[data-m]');msg(m,'','');
    const type=blob.type||'audio/webm',path=sid+'/'+(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2))+'.'+extOf(type);
    const up=await sb.storage.from('recitations').upload(path,blob,{contentType:type,upsert:false});
    if(up.error){b.disabled=false;msg(m,'err','لم يُرسل التسجيل: '+up.error.message);return}
-   const {error}=await sb.from('recitations').insert({student_id:sid,path,seconds:Math.min(secs,330),label:R.querySelector('[data-lbl]').value.trim()||null});
+   const {data:rec,error}=await sb.from('recitations').insert({student_id:sid,path,seconds:Math.min(secs,330),label:R.querySelector('[data-lbl]').value.trim()||null}).select('id').single();
    if(error){await sb.storage.from('recitations').remove([path]);b.disabled=false;msg(m,'err',/الحد اليومي/.test(error.message)?'وصلت إلى الحد اليومي (5 تسجيلات). حاول غدًا.':'لم يُرسل التسجيل: '+error.message);return}
-   URL.revokeObjectURL(url);idle();msg(R.querySelector('[data-m]'),'ok','أُرسل تسميعك إلى المعلّم، بارك الله فيك.');list()};
+   URL.revokeObjectURL(url);let e2=null;if(hw){({error:e2}=await sb.rpc('submit_homework',{sid,hw:hw.id,p:{recitation_id:rec.id}}));if(!e2)box.setHw(null)}
+   idle();msg(R.querySelector('[data-m]'),e2?'err':'ok',e2?'وصل التسجيل إلى المعلّم، لكن لم يُسجَّل في الواجب: '+e2.message:'أُرسل تسميعك إلى المعلّم، بارك الله فيك.');list();if(box.onHw)box.onHw()};
  }
+ // تسجيل لواجب محدد: يُربط بالواجب عند الإرسال
+ box.setHw=h=>{hw=h;let b=box.querySelector('.hwtag');if(b)b.remove();if(!h)return;b=document.createElement('div');b.className='hwtag';b.innerHTML='<span>هذا التسجيل لواجب: <b>'+esc(h.title)+'</b></span><button type="button" class="btn ghost small">إلغاء</button>';b.querySelector('button').onclick=()=>box.setHw(null);R.before(b);const l=R.querySelector('[data-lbl]');if(l)l.value=h.label};
  idle();
 };
 

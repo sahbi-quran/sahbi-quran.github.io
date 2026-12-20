@@ -7,7 +7,7 @@
 <title>صفحتي · صاحبي القرآن</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="sahbi.css">
+<link rel="stylesheet" href="sahbi.css?v=21">
 <link rel="manifest" href="student.webmanifest">
 <meta name="theme-color" content="#1F5F4A">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -74,7 +74,7 @@
 <script src="md.js"></script>
 <script src="lessons.js"></script>
 <script src="join.js"></script>
-<script src="extras.js"></script>
+<script src="extras.js?v=21"></script><script src="interact.js?v=21"></script>
 <script>
 {
 const C=window.SAHBI_CONFIG||{};
@@ -134,18 +134,18 @@ async function openKid(k){
  const h=halaqat[k.halaqa_id];
  const first=String(k.full_name||'').split(' ')[0];
  let html='<div class="hello"><h1>أهلًا بك يا '+esc(first)+'</h1><p>'+esc([h&&h.name,(k.track||h&&h.track)?'مسار '+(k.track||h.track):''].filter(Boolean).join(' · '))+'</p></div>';
- html+='<div class="wird"><small>وردك للحصة القادمة</small><b>'+(task?esc(task.next_task):'لم يحدد المعلّم الورد بعد. راجِع آخر ما حفظته.')+'</b>'+
+ html+='<div id="quizBox" hidden></div><div class="wird"><small>وردك للحصة القادمة</small><b>'+(task?esc(task.next_task):'لم يحدد المعلّم الورد بعد. راجِع آخر ما حفظته.')+'</b>'+
   (h&&(h.days||h.time_text)?'<div class="when">الحصة القادمة: '+esc([h.days,h.time_text].filter(Boolean).join(' · '))+'</div>':'')+'</div>';
- html+='<div id="liveBox" hidden></div><div id="planBox" hidden></div><div id="lessonsBox" hidden></div>';
+ html+='<div id="liveBox" hidden></div><div id="hwBox" hidden></div><div id="planBox" hidden></div><div id="lessonsBox" hidden></div>';
  html+='<div class="nums"><div class="num star"><b>'+st.stars+'</b><span>نجومك</span></div><div class="num"><b>'+streak+'</b><span>حصص متتالية حتى الآن</span></div><div class="num"><b>'+st.present+'</b><span>حصص حضرتها</span></div></div>';
- html+='<h2 class="sec">ورد البيت</h2><div class="wj" id="wj"><p class="empty">جارٍ التحميل…</p></div><div id="voiceBox" hidden></div><div id="pushBox" hidden></div>';
+ html+='<h2 class="sec">ورد البيت</h2><div class="wj" id="wj"><p class="empty">جارٍ التحميل…</p></div><div id="voiceBox" hidden></div><div id="askBox" hidden></div><div id="pushBox" hidden></div>';
  const teen=(k.track||(h&&h.track))==='الفتيان';
  const earned=BADGES.filter(b=>b.ok(st)).length;
  html+=(teen?'<div id="rankBox">':'')+'<h2 class="sec">أوسمتك ('+earned+' من '+BADGES.length+')</h2><div class="badges">'+BADGES.map(b=>{const on=b.ok(st);return '<div class="badge'+(on?' on':'')+'">'+icon(on)+'<b>'+esc(b.t)+'</b><small>'+esc(on?b.d:'المطلوب: '+b.d)+'</small></div>'}).join('')+'</div>'+(teen?'</div>':'');
  const path=ses.filter(s=>s.attendance==='حاضر'&&(s.memorized_from||s.memorized_to)).slice(0,10);
  html+='<h2 class="sec">رحلة الحفظ</h2>'+(path.length?'<ul class="path">'+path.map(s=>'<li>'+esc([s.memorized_from,s.memorized_to].filter(Boolean).join(' ← '))+'<small>'+fmt(s.session_date)+(s.rating?' · '+'★'.repeat(s.rating):'')+'</small></li>').join('')+'</ul>':'<p class="empty">سيظهر هنا كل حفظ جديد تسمّعه.</p>');
  $('kid').innerHTML=html;
- if(window.__live)window.__live.stop();window.__live=SahbiLive(sb,k.id,$('liveBox'));SahbiLessons(sb,k.id,$('lessonsBox'));SahbiPlan(sb,k.id,$('planBox'));SahbiVoice(sb,k.id,$('voiceBox'),{record:true,task:task?task.next_task:''});SahbiPush(sb,k.id,$('pushBox'),'student');if(teen)SahbiRanks(sb,k.id,$('rankBox'));
+ if(window.__live)window.__live.stop();window.__live=SahbiLive(sb,k.id,$('liveBox'));SahbiLessons(sb,k.id,$('lessonsBox'));SahbiPlan(sb,k.id,$('planBox'));SahbiVoice(sb,k.id,$('voiceBox'),{record:true,task:task?task.next_task:''});SahbiPush(sb,k.id,$('pushBox'),'student');if(window.__quiz)window.__quiz.stop();window.__quiz=SahbiQuiz(sb,k.id,$('quizBox'));{const hb=$('hwBox'),vb=$('voiceBox'),go=()=>SahbiHomework(sb,k.id,hb,{can:true,voice:vb});vb.onHw=go;go()}SahbiAsk(sb,k.id,$('askBox'));if(teen)SahbiRanks(sb,k.id,$('rankBox'));
  W.kid=k;W.task=task?task.next_task:'';W.sel=todayIso();
  const w=await sb.from('wird_days').select('day,done,stars,review,new_memo,note').eq('student_id',k.id).gte('day',addD(todayIso(),-70));
  if(w.error){$('wj').innerHTML='<p class="empty">تعذّر تحميل ورد البيت: '+esc(w.error.message)+'</p>';return}

@@ -7,7 +7,7 @@
 <title>متابعة ولي الأمر · صاحبي القرآن</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="sahbi.css">
+<link rel="stylesheet" href="sahbi.css?v=21">
 <link rel="manifest" href="parent.webmanifest">
 <meta name="theme-color" content="#1F5F4A">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -76,7 +76,7 @@
 <script src="md.js"></script>
 <script src="lessons.js"></script>
 <script src="join.js"></script>
-<script src="extras.js"></script>
+<script src="extras.js?v=21"></script><script src="interact.js?v=21"></script>
 <script>
 {
 const C=window.SAHBI_CONFIG||{};
@@ -134,7 +134,7 @@ async function openKid(k){
   '<div class="kpi"><b>'+(avg?avg.toFixed(1)+' من 5':'—')+'</b><span>متوسط التقييم في آخر 4 أسابيع</span></div></div>';
  const task=ses.find(s=>s.next_task);
  html+='<div class="kpi wird-k"><span style="color:#cfe3da">الورد للحصة القادمة</span><div style="font-family:Amiri,serif;font-weight:700;font-size:24px;margin-top:4px;line-height:1.35">'+(task?esc(task.next_task):'لم يحدد المعلّم الورد بعد.')+'</div></div>';
- html+='<div id="liveBox" hidden></div><div id="planBox" hidden></div><div id="lessonsBox" hidden></div><div id="voiceBox" hidden></div><div id="pushBox" hidden></div>';
+ html+='<div id="liveBox" hidden></div><div id="hwBox" hidden></div><div id="planBox" hidden></div><div id="lessonsBox" hidden></div><div id="voiceBox" hidden></div><div id="pushBox" hidden></div>';
  {const n=wdays.filter(d=>WR[d]&&WR[d].done).length,st=wdays.reduce((a,d)=>a+(WR[d]&&WR[d].done?+WR[d].stars||0:0),0),tdy=isoD(td);
   html+='<p class="home-wird" style="font-size:15px;margin-top:14px">ورد البيت هذا الأسبوع: <span class="wstrip" aria-label="'+n+' من 7 أيام">'+wdays.map(d=>'<i class="'+(WR[d]&&WR[d].done?'on':d>tdy?'fut':'')+'"></i>').join('')+'</span><b>'+n+' من 7 أيام</b>'+(st?' · <span class="stars">★ '+st+'</span>':'')+'</p>'}
  html+='<p style="margin-top:10px"><a href="student.html" style="color:var(--g);font-weight:600">افتح صفحة '+esc(String(k.full_name).split(' ')[0])+' (ورد البيت والنجوم والأوسمة)</a></p>';
@@ -145,7 +145,7 @@ async function openKid(k){
    '<td data-l="المراجعة">'+esc(pr?[s.review_from,s.review_to].filter(Boolean).join(' ← ')||'—':'—')+'</td>'+
    '<td data-l="التقييم">'+(pr&&s.rating?'<span class="stars" aria-label="'+s.rating+' من 5">'+'★'.repeat(s.rating)+'</span>':'—')+'</td></tr>'}).join('')+'</tbody></table>':'<p class="empty">لا توجد حصص مسجَّلة بعد.</p>');
  $('kid').innerHTML=html;
- if(window.__live)window.__live.stop();window.__live=SahbiLive(sb,k.id,$('liveBox'));SahbiLessons(sb,k.id,$('lessonsBox'));SahbiPlan(sb,k.id,$('planBox'));SahbiVoice(sb,k.id,$('voiceBox'),{record:false});SahbiPush(sb,k.id,$('pushBox'),'parent');
+ if(window.__live)window.__live.stop();window.__live=SahbiLive(sb,k.id,$('liveBox'));SahbiLessons(sb,k.id,$('lessonsBox'));SahbiPlan(sb,k.id,$('planBox'));SahbiVoice(sb,k.id,$('voiceBox'),{record:false});SahbiPush(sb,k.id,$('pushBox'),'parent');SahbiHomework(sb,k.id,$('hwBox'),{can:false});
 }
 
 $('fLogin').onsubmit=async e=>{e.preventDefault();$('bLogin').disabled=true;note($('loginMsg'),'','');
