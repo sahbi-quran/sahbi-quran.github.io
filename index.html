@@ -25,7 +25,18 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 .menu a{text-decoration:none;padding:8px 12px;border-radius:10px;font-size:15px;color:#d6e8df}
 .menu a:hover{background:rgba(255,255,255,.08);color:#fff}
 .menu .btn{margin-inline-start:8px;min-height:42px;color:var(--gold-ink)}
+.menu .btn.line{color:#fff;margin-inline-start:8px}
 @media(max-width:820px){.menu a:not(.btn){display:none}}
+.logo,.menu .btn{white-space:nowrap}
+@media(max-width:520px){.menu .btn.gold{display:none}.menu .btn.line{margin:0}}
+@media(max-width:400px){.logo{font-size:20px}.logo svg{width:34px;height:34px}.menu .btn.line{font-size:14px;padding-inline:10px}}
+.enter{background:var(--soft);padding-block:clamp(36px,5vw,60px)}
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+@media(max-width:860px){.doors{grid-template-columns:minmax(0,1fr)}}
+.door{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+.door h3{font-size:26px;color:var(--g);line-height:1.2}
+.door p{color:var(--mute);font-size:16px;flex:1}
+.door .btn{margin-top:8px;min-height:50px}
 
 .hero{background:var(--night) var(--star);color:#fff;position:relative;overflow:hidden}
 .hero::after{content:"";position:absolute;inset:auto 0 0;height:120px;background:linear-gradient(transparent,rgba(0,0,0,.18));pointer-events:none}
@@ -123,7 +134,7 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}
 <body>
 <header class="top"><div class="wrap">
   <a class="logo" href="#"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 1.5l5.4 5.5h7.6v7.6l5.5 5.4-5.5 5.4v7.6h-7.6L20 38.5l-5.4-5.5H7v-7.6L1.5 20 7 14.6V7h7.6z" fill="#C9A227"/><path d="M20 14.5c-3-2-6.8-2.6-10-1.6v12.4c3.2-1 7-.4 10 1.6zm0 0c3-2 6.8-2.6 10-1.6v12.4c-3.2-1-7-.4-10 1.6z" fill="#123b2e"/></svg>صاحبي القرآن</a>
-  <nav class="menu" aria-label="أقسام الصفحة"><a href="#why">لماذا نحن</a><a href="#how">كيف تسير الحلقة</a><a href="#tracks">المسارات</a><a href="#safe">الأمان والمتابعة</a><a href="#join" class="btn gold">سجِّل ابنك</a></nav>
+  <nav class="menu" aria-label="أقسام الصفحة"><a href="#why">لماذا نحن</a><a href="#how">كيف تسير الحلقة</a><a href="#tracks">المسارات</a><a href="#safe">الأمان والمتابعة</a><a href="#login" class="btn line">تسجيل الدخول</a><a href="#join" class="btn gold">سجِّل ابنك</a></nav>
 </div></header>
 
 <section class="hero"><div class="wrap">
@@ -180,6 +191,16 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}
       <text x="504" y="356" font-size="20" fill="#C9A227" text-anchor="start" letter-spacing="2">★★★★★</text>
     </g>
   </svg>
+  </div>
+</div></section>
+
+<section class="enter" id="login"><div class="wrap">
+  <h2>تسجيل الدخول</h2>
+  <p class="lede">لديك حساب أو كود انضمام؟ اختر صفحتك.</p>
+  <div class="doors">
+    <div class="door"><h3>الطالب</h3><p>وردك وواجباتك ودروسك والمسابقة المباشرة.</p><a class="btn" href="student.html">دخول الطالب</a></div>
+    <div class="door"><h3>المعلّم</h3><p>الحضور والتسميع والواجبات والمسابقات.</p><a class="btn" href="teacher.html">دخول المعلّم</a></div>
+    <div class="door"><h3>وليّ الأمر</h3><p>حضور ابنك وحفظه وواجباته والتقرير الأسبوعي.</p><a class="btn" href="parent.html">دخول وليّ الأمر</a></div>
   </div>
 </div></section>
 
