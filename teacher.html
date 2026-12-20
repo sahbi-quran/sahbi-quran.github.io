@@ -7,7 +7,7 @@
 <title>بوابة المعلّم · صاحبي القرآن</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="sahbi.css">
+<link rel="stylesheet" href="sahbi.css?v=20">
 <link rel="manifest" href="teacher.webmanifest">
 <meta name="theme-color" content="#1F5F4A">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -330,7 +330,7 @@ async function loadRecs(){
  $('recBody').onclick=async e=>{const p=e.target.closest('[data-play]');
   if(p){const {data:u,error}=await sb.storage.from('recitations').createSignedUrl(p.dataset.play,900);if(error){alert('تعذّر تشغيل التسجيل: '+error.message);return}
    const a=document.createElement('audio');a.controls=true;a.src=u.signedUrl;a.className='rplay';p.replaceWith(a);a.play().catch(()=>{});return}
-  const k=e.target.closest('[data-ok]');if(!k)return;const it=k.closest('.ritem'),v=it.querySelector('.stars').dataset.v;
+  const k=e.target.closest('[data-ok]');if(!k)return;const it=k.closest('.ritem'),v=it.querySelector('.stars[data-v]').dataset.v;
   k.disabled=true;const {error}=await sb.from('recitations').update({rating:v?+v:null,teacher_note:it.querySelector('.rnote').value.trim()||null,heard_at:new Date().toISOString()}).eq('id',it.dataset.id);k.disabled=false;
   const m=it.querySelector('.rmsg');if(error){m.textContent='لم يُحفظ: '+error.message;m.className='rmsg err';return}
   m.textContent='حُفظ ✓';m.className='rmsg ok';it.classList.remove('new');const f=$('recBody').querySelectorAll('.ritem.new').length;$('recSum').innerHTML='· '+(f?'<b class="newc">'+f+' جديد</b> · ':'')+$('recBody').querySelectorAll('.ritem').length+' في آخر 30 يومًا'};
@@ -360,7 +360,7 @@ function render(){
    '<div class="full"><label>الورد للحصة القادمة <span style="font-weight:400;color:var(--mute)">(يظهر للطالب وولي الأمر)</span></label><input data-k="next_task" maxlength="200" value="'+esc(r.next_task||'')+'" placeholder="مثلًا: حفظ الملك 1–15 ومراجعة القلم"></div>'+
    '<div class="full"><label>ملاحظة للأهل <span style="font-weight:400;color:var(--mute)">(تظهر في التقرير الأسبوعي بعد مراجعة الإدارة)</span></label><textarea data-k="teacher_note" maxlength="300">'+esc(r.teacher_note||'')+'</textarea></div>'+
   '</div></div>'}).join('');
- for(const st of document.querySelectorAll('.stars')){paint(st);
+ for(const st of $('list').querySelectorAll('.stars[data-v]')){paint(st);
   st.onclick=e=>{const b=e.target.closest('button');if(!b)return;st.dataset.v=st.dataset.v===b.dataset.n?'':b.dataset.n;paint(st)}}
  for(const i of document.querySelectorAll('.att:not(.sm) input'))i.onchange=()=>{i.closest('.st').classList.toggle('absent',i.value!=='حاضر');summary();arrive(i.closest('.st').dataset.id,i.value);orderView()};
  for(const el of document.querySelectorAll('.st')){
@@ -444,7 +444,7 @@ $('bSave').onclick=async()=>{
   const a=el.querySelector('.att:not(.sm) input:checked');if(!a)continue;
   const sid=el.dataset.id;
   const g=k=>{const v=el.querySelector('[data-k="'+k+'"]').value.trim();return v||null};
-  const present=a.value==='حاضر';const rt=el.querySelector('.stars').dataset.v;
+  const present=a.value==='حاضر';const rt=el.querySelector('.stars[data-v]').dataset.v;
   const hs=el.querySelector('input[name="h_'+CSS.escape(sid)+'"]:checked');
   const jz=$('cj').value,tp=present?Object.entries(TP[sid]||{}).map(([p,s])=>({page:+p,status:s})).sort((a,b)=>a.page-b.page):[];
   const hifz=present&&hs?{surah:g('h_surah'),segment:g('h_segment'),status:hs.value}:null;

@@ -197,9 +197,9 @@ h2.sec{font-size:28px;color:var(--g);margin:32px 0 12px}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
 @media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .stars{display:flex;gap:2px;direction:ltr;justify-content:flex-end}
-.st .stars button{width:38px;height:38px;border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:var(--line);padding:0;transition:transform .1s}
-.st .stars button:hover{transform:scale(1.12)}
-.st .stars button.on{color:var(--gold)}
+.st .stars button,.ritem .stars button{flex:none;width:38px;height:38px;border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:var(--line);padding:0;transition:transform .1s}
+.st .stars button:hover,.ritem .stars button:hover{transform:scale(1.12)}
+.st .stars button.on,.ritem .stars button.on{color:var(--gold)}
 .full{grid-column:1/-1}
 .save{position:sticky;bottom:12px;z-index:5;margin-top:8px;background:var(--card);padding:12px 14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 40px -18px rgba(12,42,32,.55)}
 .save .btn{min-width:160px}
@@ -338,3 +338,4 @@ table.acc .no{color:var(--line)}
 .rk.got .tag{background:var(--g);color:#fff}
 .rk.cur .tag{background:var(--gold);color:#fff}
 .rk.lock .em{filter:grayscale(1);opacity:.45}
+@media(max-width:700px){.st .grid>div{grid-column:1/-1}}
